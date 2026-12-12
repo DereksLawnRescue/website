@@ -322,11 +322,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
         <div class="pad">
           <h3>Nomination</h3>
           <p class="sub">I work in West Texas. Please include the town, and I'll let you know if it's farther than I can get to.</p>
-          <form id="nom-form" action="https://formsubmit.co/fc1ebe37990572c74b3ada67b08f9e05" method="POST" enctype="multipart/form-data" novalidate>
-            <input type="hidden" name="_next" value="https://derekscommunityrescue.com/thanks/">
-            <input type="hidden" name="_subject" value="New yard nomination from the website">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
+          <form id="nom-form" novalidate>
             <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
             <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
             <div class="row2">
@@ -476,7 +472,8 @@ const PARTNER = { name: "", blurb: "", url: "", button: "Check them out" };
   }).catch(() => {});
 
   /* Nomination form. Photos are shrunk on the phone first (the form service caps each send at 10 MB),
-     then everything goes to Derek's email through FormSubmit, and the visitor lands on the thank-you page. */
+     then everything goes to Derek's own Google account (the "Website Nominations" Apps Script), which emails it to his
+     Gmail with the photos attached and saves a copy in a Google Sheet. The visitor then lands on the thank-you page. */
   const form = document.getElementById('nom-form');
   const status = document.getElementById('nom-status');
   const picker = document.getElementById('f-photos');
@@ -511,8 +508,10 @@ const PARTNER = { name: "", blurb: "", url: "", button: "Check them out" };
   const say = msg => { status.hidden = false; status.textContent = msg; };
   const labelFor = el => { const l = form.querySelector('label[for="' + el.id + '"]'); return l ? l.childNodes[0].textContent.trim() : 'that field'; };
 
-  /* Photos need a regular form send (not the background one), so the page goes to the thank-you page after. */
-  form.addEventListener('submit', (e) => {
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzI54FdsRQwW5K-pPrquJBgPfyCxiyyZfqiBhMY5ypN-0uG3FFWOAaWuTBsMXE5i5OA/exec';
+  const toBase64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const missing = [...form.querySelectorAll('input[required]:not([type=file]):not([type=radio]),textarea[required]')].find(el => !el.value.trim());
     if (missing) { say('Please fill in "' + labelFor(missing) + '".'); missing.focus(); return; }
@@ -525,27 +524,24 @@ const PARTNER = { name: "", blurb: "", url: "", button: "Check them out" };
     const total = photos.reduce((n, f) => n + f.size, 0);
     if (total > LIMIT) { say('Those photos are too big to send together. Try 2 or 3 photos.'); return; }
 
-    // put the shrunk photos into hidden file fields, one per photo
-    form.querySelectorAll('.sendphoto').forEach(n => n.remove());
-    let ok = true;
-    try {
-      photos.forEach((f, i) => {
-        const dt = new DataTransfer(); dt.items.add(f);
-        const inp = document.createElement('input');
-        inp.type = 'file'; inp.name = 'attachment' + (i ? '_' + (i + 1) : ''); inp.className = 'sendphoto'; inp.hidden = true;
-        inp.files = dt.files; form.append(inp);
-      });
-      picker.removeAttribute('name');
-    } catch (err) { ok = false; }
-    if (!ok) { picker.name = 'attachment'; }   // older phones: send the photos as picked
-
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
     say('Sending... this can take a few seconds with photos.');
-    form.querySelector('button[type=submit]').disabled = true;
-    HTMLFormElement.prototype.submit.call(form);
+    try {
+      const fd = new FormData(form);
+      const data = {};
+      ['name','phone','email','town','nominee','relationship','story','on_camera','_honey'].forEach(k => data[k] = fd.get(k) || '');
+      data.photos = await Promise.all(photos.map(async f => ({ type: f.type || 'image/jpeg', data: await toBase64(f) })));
+      // Sent as plain text so the browser doesn't need an extra permission check first
+      const res = await fetch(ENDPOINT, { method: 'POST', body: JSON.stringify(data) });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'not sent');
+      location.href = 'thanks/';
+    } catch (err) {
+      btn.disabled = false;
+      say('That did not go through. Please try again in a minute. If it keeps happening, email derekslawnrescue@gmail.com.');
+    }
   });
-
-  // came back to the page with the browser's Back button: let them send again
-  window.addEventListener('pageshow', () => { form.querySelector('button[type=submit]').disabled = false; });
 })();
 </script>
 
