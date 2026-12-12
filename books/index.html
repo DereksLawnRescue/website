@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Books | Derek's Community Rescue</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Every rescue from the year, told start to finish in one book. Get Now We Can't Have That Here: Book 1 as a digital download.">
+<meta property="og:title" content="Now We Can't Have That Here: Book 1">
+<meta property="og:description" content="12 true rescue stories from 2026, with before and after photos from each job.">
+<meta property="og:image" content="https://cdn.fourthwall.com/offer/sh_cf1879bb-7035-4a2d-90e0-00065dab6970/59efb41c-a442-4c83-b4bd-c7186961a22b.jpeg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Books: denim band intro, then one row per book (newest on top), porch white page */
+:root{
+  --bg:#F7F5F1;--surface:#FFFFFF;--ink:#1E2A38;--muted:#56616E;--line:#E2DED6;
+  --head:#1E2A38;--band:#24384F;--band-ink:#F7F5F1;--accent:#D9B26F;--accent-ink:#1E2A38;--denim-text:#24384F;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121A24;--surface:#19232F;--ink:#E9EDF2;--muted:#A3AEBB;--line:#2A3747;--head:#0B1119;
+  --band:#1A2A3D;--band-ink:#EEF1F5;--accent:#E2BE7E;--accent-ink:#1E2A38;--denim-text:#A9C1DE;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121A24;--surface:#19232F;--ink:#E9EDF2;--muted:#A3AEBB;--line:#2A3747;--head:#0B1119;
+  --band:#1A2A3D;--band-ink:#EEF1F5;--accent:#E2BE7E;--accent-ink:#1E2A38;--denim-text:#A9C1DE;color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--display);font-weight:900;line-height:.95;text-transform:uppercase;text-wrap:balance;margin:0}
+p{margin:0}
+.label{font:500 .78rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 28px;border-radius:6px;font:700 1.08rem/1.1 var(--body);text-decoration:none;text-align:center;border:2px solid transparent}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:transparent;min-height:48px;font-size:1rem}
+.btn-ghost:hover{border-color:var(--accent)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header (same as the other pages) */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--head)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--head);color:var(--band-ink);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:12px;flex-wrap:wrap}
+.mark{font:900 1.35rem/1 var(--display);text-transform:uppercase;letter-spacing:.02em;text-decoration:none}
+.mark span{color:var(--accent)}
+nav.main{display:flex;gap:6px;font-weight:600;font-size:.95rem;flex-wrap:wrap}
+nav.main a{text-decoration:none;padding:9px 12px;border-radius:999px;opacity:.9}
+nav.main a:hover{opacity:1;background:rgba(255,255,255,.1)}
+nav.main a[aria-current="page"]{opacity:1;background:rgba(255,255,255,.14)}
+nav.main a.cta{background:var(--accent);color:var(--accent-ink);opacity:1}
+
+/* intro band */
+.intro{background:var(--band);color:var(--band-ink);padding-block:40px 92px}
+.intro .wrap{display:grid;gap:16px}
+.intro .label{color:var(--accent)}
+.intro h1{font-size:clamp(3rem,10vw,5.6rem);max-width:12ch}
+.intro p.lede{font-size:1.12rem;max-width:34em;opacity:.92}
+
+/* shelf: one .book per year, newest first */
+.shelf{padding-bottom:64px}
+.shelf .wrap{display:grid;gap:28px}
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:28px}
+.book:first-child{margin-top:-60px}
+.cover{position:relative;justify-self:center;width:100%;max-width:340px}
+.cover img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px 8px 8px 4px;box-shadow:0 24px 40px -22px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.12)}
+.cover .year{position:absolute;top:-12px;left:-12px;font:900 1.25rem/1 var(--display);letter-spacing:.04em;background:var(--accent);color:var(--accent-ink);padding:9px 12px;border-radius:6px;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
+.info{display:grid;gap:16px;min-width:0}
+.info .label{color:var(--muted)}
+.info h2{font-size:clamp(2.4rem,6vw,3.6rem)}
+.info h2 small{display:block;font-size:.5em;color:var(--denim-text);margin-top:8px;letter-spacing:.02em}
+.info .blurb{font-size:1.08rem;max-width:32em}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.facts li{font-weight:600;font-size:.92rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.buy{display:grid;gap:12px;justify-items:start;margin-top:4px}
+.price{font:900 2.2rem/1 var(--display);color:var(--denim-text)}
+.price span{font:500 .95rem/1 var(--body);color:var(--muted);margin-left:6px;text-transform:none}
+.soon{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;color:var(--muted);border:1.5px dashed var(--line);border-radius:999px;padding:10px 16px}
+.soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.note{font-size:.92rem;color:var(--muted)}
+
+footer{background:var(--head);color:var(--band-ink);padding-block:28px;font-size:.92rem}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+footer a{text-decoration:none;opacity:.85}
+footer a:hover{opacity:1;text-decoration:underline}
+
+@media (max-width:760px){
+  header.top .wrap{gap:8px}
+  nav.main{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-6px}
+  nav.main::-webkit-scrollbar{display:none}
+  nav.main a{padding:8px 10px;font-size:.9rem;white-space:nowrap}
+  .intro{padding-block:32px 84px}
+  .book{grid-template-columns:1fr;gap:26px;padding:22px 18px 26px}
+  .cover{max-width:250px}
+  .buy{justify-items:stretch}
+  .buy .btn{width:100%}
+  .soon{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../">Derek's <span>Community</span> Rescue</a>
+    <nav class="main" aria-label="Site">
+      <a href="../#watch">Watch</a><a href="../#about">About</a><a href="../#shop">Shop</a><a href="./" aria-current="page">Books</a><a href="../#partner">Partners</a><a href="../crew/">Crew Wall</a><a class="cta" href="../#nominate">Nominate</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro" aria-labelledby="books-title">
+    <div class="wrap">
+      <p class="label">The Books</p>
+      <h1 id="books-title">The rescues, in print</h1>
+      <p class="lede">One book every year. Every rescue from that year, told start to finish, with the before and after photos from each job.</p>
+    </div>
+  </section>
+
+  <section class="shelf" aria-label="Books, newest first">
+    <div class="wrap" id="shelf">
+      <noscript>
+        <article class="book">
+          <div class="info">
+            <h2>Now We Can't Have That Here <small>Book 1: the 2026 rescues</small></h2>
+            <a class="btn btn-main" href="https://dereks-lawn-rescue-shop.fourthwall.com/products/now-we-cant-have-that-here-book-1?utm_source=website&utm_medium=books-page&utm_campaign=book-2026">Get the digital download</a>
+          </div>
+        </article>
+      </noscript>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© Derek's Community Rescue</span>
+    <a href="../">Back to the home page</a>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   THE BOOKS. Newest book goes FIRST (top of the list).
+   Next year: copy the whole { ... } block for Book 1, paste it
+   above it, and change the details.
+
+   Amazon paperback: put the Amazon link between the quotes on
+   the "amazon:" line. Leave it "" to show "Paperback coming soon".
+   ============================================================ */
+const BOOKS = [
+  {
+    year: "2026",
+    number: "Book 1",
+    title: "Now We Can't Have That Here",
+    subtitle: "Book 1: the 2026 rescues",
+    cover: "https://cdn.fourthwall.com/offer/sh_cf1879bb-7035-4a2d-90e0-00065dab6970/59efb41c-a442-4c83-b4bd-c7186961a22b.jpeg",
+    blurb: "True stories from the yards nobody else would touch. Every rescue from 2026, told start to finish, from the note nobody moved to the church nobody would touch.",
+    facts: ["12 true rescue stories", "72 pages", "Before and after photos"],
+    price: "$9.99",
+    format: "PDF for your phone, tablet or computer",
+    fourthwall: "https://dereks-lawn-rescue-shop.fourthwall.com/products/now-we-cant-have-that-here-book-1",
+    amazon: "",  // <-- paste the Amazon paperback link here when it's live
+  },
+];
+
+/* Tracking: tags on the link that brought someone here (like the QR code's
+   utm_source=youtube&utm_medium=qr&utm_campaign=side-of-town) get passed on to the
+   Fourthwall button, so the sale shows up in Fourthwall's sales by UTM report.
+   No tags on the visit = the site's own tags below. */
+const DEFAULT_TAGS = { utm_source: "website", utm_medium: "books-page" };
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+
+(function(){
+  const incoming = new URLSearchParams(location.search);
+  const passed = UTM_KEYS.filter(k => incoming.get(k));
+
+  function shopLink(base, book){
+    const u = new URL(base);
+    if (passed.length) passed.forEach(k => u.searchParams.set(k, incoming.get(k)));
+    else {
+      Object.entries(DEFAULT_TAGS).forEach(([k, v]) => u.searchParams.set(k, v));
+      u.searchParams.set("utm_campaign", "book-" + book.year);
+    }
+    return u.toString();
+  }
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const shelf = document.getElementById("shelf");
+
+  BOOKS.forEach((b, i) => {
+    const art = el("article", "book");
+    art.id = "book-" + b.year;
+
+    const cov = el("div", "cover");
+    const img = el("img");
+    img.src = b.cover; img.width = 720; img.height = 1080;
+    img.alt = "Cover of " + b.title + ", " + b.number;
+    if (i > 0) img.loading = "lazy";
+    cov.append(img, el("span", "year", b.year));
+
+    const info = el("div", "info");
+    info.append(el("p", "label", (i === 0 ? "Newest · " : "") + b.number + " · " + b.year));
+    const h = el("h2", null, b.title + " ");
+    h.append(el("small", null, b.subtitle));
+    info.append(h, el("p", "blurb", b.blurb));
+
+    const facts = el("ul", "facts");
+    b.facts.forEach(f => facts.append(el("li", null, f)));
+    info.append(facts);
+
+    const buy = el("div", "buy");
+    const price = el("p", "price", b.price);
+    price.append(el("span", null, "digital download"));
+    const btn = el("a", "btn btn-main", "Get the digital download");
+    btn.href = shopLink(b.fourthwall, b);
+    btn.dataset.book = b.year;
+    buy.append(price, btn);
+
+    if (b.amazon) {
+      const amz = el("a", "btn btn-ghost", "Get the paperback on Amazon");
+      amz.href = b.amazon; amz.target = "_blank"; amz.rel = "noopener";
+      buy.append(amz);
+    } else {
+      buy.append(el("p", "soon", "Paperback coming soon to Amazon"));
+    }
+    buy.append(el("p", "note", b.format + ". Every copy sold helps keep the rescues going."));
+    info.append(buy);
+
+    art.append(cov, info);
+    shelf.append(art);
+  });
+})();
+</script>
+
+</body>
+</html>
