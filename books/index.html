@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Books | Derek's Community Rescue</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Every rescue from the year, told start to finish in one book. Get Now We Can't Have That Here: Book 1 as a digital download.">
-<meta property="og:title" content="Now We Can't Have That Here: Book 1">
+<meta name="description" content="Every rescue from the year, told start to finish in one book. Get Now We Can't Have That Here: True Stories from the Yards Nobody Else Would Touch as a digital download.">
+<meta property="og:title" content="Now We Can't Have That Here: True Stories from the Yards Nobody Else Would Touch">
 <meta property="og:description" content="12 true rescue stories from 2026, with before and after photos from each job.">
-<meta property="og:image" content="https://cdn.fourthwall.com/offer/sh_cf1879bb-7035-4a2d-90e0-00065dab6970/59efb41c-a442-4c83-b4bd-c7186961a22b.jpeg">
+<meta property="og:image" content="https://cdn.fourthwall.com/offer/sh_cf1879bb-7035-4a2d-90e0-00065dab6970/c3057204-ad3a-4f2f-9f11-9aec431c0c79.jpeg">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,7 @@ footer a:hover{opacity:1;text-decoration:underline}
       <noscript>
         <article class="book">
           <div class="info">
-            <h2>Now We Can't Have That Here <small>Book 1: the 2026 rescues</small></h2>
+            <h2>Now We Can't Have That Here <small>True Stories from the Yards Nobody Else Would Touch</small></h2>
             <a class="btn btn-main" href="https://dereks-lawn-rescue-shop.fourthwall.com/products/now-we-cant-have-that-here-book-1?utm_source=website&utm_medium=books-page&utm_campaign=book-2026">Get the digital download</a>
           </div>
         </article>
@@ -149,7 +149,7 @@ footer a:hover{opacity:1;text-decoration:underline}
 <script>
 /* ============================================================
    THE BOOKS. Newest book goes FIRST (top of the list).
-   Next year: copy the whole { ... } block for Book 1, paste it
+   Next year: copy the whole { ... } block for the 2026 book, paste it
    above it, and change the details.
 
    Amazon paperback: put the Amazon link between the quotes on
@@ -158,11 +158,10 @@ footer a:hover{opacity:1;text-decoration:underline}
 const BOOKS = [
   {
     year: "2026",
-    number: "Book 1",
     title: "Now We Can't Have That Here",
-    subtitle: "Book 1: the 2026 rescues",
-    cover: "https://cdn.fourthwall.com/offer/sh_cf1879bb-7035-4a2d-90e0-00065dab6970/59efb41c-a442-4c83-b4bd-c7186961a22b.jpeg",
-    blurb: "True stories from the yards nobody else would touch. Every rescue from 2026, told start to finish, from the note nobody moved to the church nobody would touch.",
+    subtitle: "True Stories from the Yards Nobody Else Would Touch",
+    cover: "https://cdn.fourthwall.com/offer/sh_cf1879bb-7035-4a2d-90e0-00065dab6970/c3057204-ad3a-4f2f-9f11-9aec431c0c79.jpeg",
+    blurb: "Every rescue from 2026, told start to finish in one book. From the note nobody moved to the church nobody would touch.",
     facts: ["12 true rescue stories", "72 pages", "Before and after photos"],
     price: "$9.99",
     format: "PDF for your phone, tablet or computer",
@@ -202,12 +201,12 @@ const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_c
     const cov = el("div", "cover");
     const img = el("img");
     img.src = b.cover; img.width = 720; img.height = 1080;
-    img.alt = "Cover of " + b.title + ", " + b.number;
+    img.alt = "Cover of " + b.title + ", the " + b.year + " rescues";
     if (i > 0) img.loading = "lazy";
     cov.append(img, el("span", "year", b.year));
 
     const info = el("div", "info");
-    info.append(el("p", "label", (i === 0 ? "Newest · " : "") + b.number + " · " + b.year));
+    info.append(el("p", "label", (i === 0 ? "Newest · " : "") + "The " + b.year + " rescues"));
     const h = el("h2", null, b.title + " ");
     h.append(el("small", null, b.subtitle));
     info.append(h, el("p", "blurb", b.blurb));
